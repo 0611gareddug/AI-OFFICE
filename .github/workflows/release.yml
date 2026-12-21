@@ -19,6 +19,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: 버전 태그 만들기
+        shell: bash
+        run: |
+          V=$(node -p "require('./package.json').version")
+          if ! git ls-remote --tags origin | grep -q "refs/tags/v$V$"; then
+            git tag "v$V" && git push origin "v$V"
+          fi
       - name: 설치
         run: npm install --no-audit --no-fund
       - name: 설치 파일 만들고 GitHub Releases 에 올리기
