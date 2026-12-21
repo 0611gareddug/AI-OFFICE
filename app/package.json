@@ -1,0 +1,65 @@
+{
+  "name": "ai-office",
+  "productName": "AI OFFICE",
+  "version": "2.0.0",
+  "description": "ChatGPT · Claude · Gemini 3종 AI 협업 작업실",
+  "author": "0611gareddug",
+  "main": "electron/main.js",
+  "private": true,
+  "dependencies": {
+    "cross-spawn": "^7.0.6",
+    "electron-updater": "^6.6.2",
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "electron": "39.8.10",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.gareddug.aioffice",
+    "productName": "AI OFFICE",
+    "artifactName": "AI-OFFICE-Setup-${version}.${ext}",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "**/*",
+      "!release/**",
+      "!build/**"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AI OFFICE",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerLanguages": [
+        "ko_KR"
+      ],
+      "language": "1042",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "0611gareddug",
+        "repo": "AI-OFFICE",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
