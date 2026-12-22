@@ -1,7 +1,7 @@
 {
   "name": "ai-office",
   "productName": "AI OFFICE",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "ChatGPT · Claude · Gemini 3종 AI 협업 작업실",
   "author": "0611gareddug",
   "main": "electron/main.js",
