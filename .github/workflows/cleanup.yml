@@ -1,0 +1,20 @@
+name: 중복 릴리스 정리
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 설치 파일(.exe)이 없는 중복 릴리스 지우기
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh api "repos/$REPO/releases?per_page=100" --jq '.[] | select([.assets[].name | endswith(".exe")] | any | not) | .id' | while read id; do
+            echo "삭제: $id"; gh api -X DELETE "repos/$REPO/releases/$id"
+          done

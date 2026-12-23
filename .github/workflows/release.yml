@@ -26,6 +26,13 @@ jobs:
           if ! git ls-remote --tags origin | grep -q "refs/tags/v$V$"; then
             git tag "v$V" && git push origin "v$V"
           fi
+      - name: 릴리스 미리 만들기 (중복 방지)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" --title "AI OFFICE v$V" --notes "AI OFFICE v$V"
       - name: 설치
         run: npm install --no-audit --no-fund
       - name: 설치 파일 만들고 GitHub Releases 에 올리기
